@@ -19,7 +19,8 @@ only as ranking inputs.
 Analysis-ready feature/outcome matrices and raw source snapshots are not included in this initial
 code release. Some upstream resources have source-specific redistribution requirements.
 The repository therefore separates reusable code from data distribution. See
-[`data_manifest/README.md`](data_manifest/README.md).
+[`data_manifest/DOWNLOAD.md`](data_manifest/DOWNLOAD.md) for source-by-source download and build
+commands, and [`data_manifest/README.md`](data_manifest/README.md) for redistribution boundaries.
 
 ## Environment
 
