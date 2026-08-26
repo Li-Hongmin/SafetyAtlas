@@ -1,0 +1,5 @@
+target_gene,safety_domain,cell_type,expression_value,specificity_value,atlas_name,source_snapshot_date
+GENE1,cardiac,cardiomyocyte,5.0,0.5,demo_cell_atlas,2026-06-12
+GENE2,cardiac,cardiomyocyte,4.0,0.5,demo_cell_atlas,2026-06-12
+GENE3,renal,proximal_tubule_cell,3.0,0.4,demo_cell_atlas,2026-06-12
+GENE4,hepatic,hepatocyte,3.5,0.4,demo_cell_atlas,2026-06-12

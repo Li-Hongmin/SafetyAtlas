@@ -1,0 +1,5 @@
+target_gene,phenotype,evidence_type,association_score,source_name,source_snapshot_date
+GENE1,cardiac arrhythmia,gwas,0.8,demo_gwas_catalog,2026-06-12
+GENE2,heart failure,phewas,0.7,demo_open_targets_genetics,2026-06-12
+GENE3,kidney creatinine,gwas,0.2,demo_gwas_catalog,2026-06-12
+GENE4,liver transaminase,phewas,0.2,demo_open_targets_genetics,2026-06-12

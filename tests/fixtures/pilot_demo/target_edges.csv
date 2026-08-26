@@ -1,0 +1,5 @@
+active_ingredient,target_gene,target_weight,evidence_source,source_snapshot_date
+drug_a,GENE1,1.0,demo_target_seed,2026-06-12
+drug_b,GENE2,1.0,demo_target_seed,2026-06-12
+drug_c,GENE3,0.1,demo_target_seed,2026-06-12
+drug_d,GENE4,0.1,demo_target_seed,2026-06-12

@@ -1,0 +1,5 @@
+target_gene,safety_domain,tissue,expression_value,specificity_value,atlas_name,source_snapshot_date
+GENE1,cardiac,heart_left_ventricle,8.0,0.25,demo_bulk_tissue_atlas,2026-06-12
+GENE2,cardiac,heart_atrial_appendage,6.0,0.2,demo_bulk_tissue_atlas,2026-06-12
+GENE3,renal,kidney_cortex,2.0,0.1,demo_bulk_tissue_atlas,2026-06-12
+GENE4,hepatic,liver,2.5,0.1,demo_bulk_tissue_atlas,2026-06-12

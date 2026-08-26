@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use SafetyAtlas, please cite this software repository."
+title: "SafetyAtlas"
+type: software
+version: 0.1.0
+date-released: 2026-08-23
+authors:
+  - family-names: Li
+    given-names: Hongmin
+  - family-names: He
+    given-names: Shida
+repository-code: "https://github.com/Li-Hongmin/SafetyAtlas"
+license: MIT

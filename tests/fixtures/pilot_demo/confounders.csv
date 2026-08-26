@@ -1,0 +1,5 @@
+active_ingredient,therapeutic_class,indication,drug_age_years,label_length_chars,active_ingredient_family
+drug_a,C01,arrhythmia,10,12000,family_alpha
+drug_b,C01,heart failure,7,11500,family_alpha
+drug_c,A05,cholestasis,5,9000,family_beta
+drug_d,C03,edema,3,8000,family_gamma

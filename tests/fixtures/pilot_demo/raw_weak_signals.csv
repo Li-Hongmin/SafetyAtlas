@@ -1,0 +1,5 @@
+active_ingredient,event_term,safety_domain,calendar_quarter,report_count,background_count,disproportionality_score,shrinkage_score,evidence_source,source_snapshot_date
+drug_a,arrhythmia,cardiac,2019Q4,12,1000,2.2,1.7,demo_faers,2026-06-12
+drug_b,heart failure,cardiac,2022Q4,8,900,2.0,1.5,demo_faers,2026-06-12
+drug_c,creatinine increased,renal,2022Q4,5,800,1.4,1.1,demo_faers,2026-06-12
+drug_d,transaminase increased,hepatic,2022Q4,5,700,1.3,1.0,demo_faers,2026-06-12

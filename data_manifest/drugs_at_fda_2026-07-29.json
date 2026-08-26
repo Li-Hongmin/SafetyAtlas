@@ -1,0 +1,9 @@
+{
+  "source": "Drugs@FDA Data Files",
+  "source_url": "https://www.fda.gov/media/89850/download?attachment",
+  "snapshot_date": "2026-07-29",
+  "retrieved_date": "2026-07-31",
+  "archive": "dafdata20260729.zip",
+  "sha256": "3da2d768ba67f9185712d6f69eb1a3bf61aafc67e2a168dcb1108749b4d87cc9",
+  "use": "Retrospective reconstruction of cohort membership without using SrLC outcomes"
+}

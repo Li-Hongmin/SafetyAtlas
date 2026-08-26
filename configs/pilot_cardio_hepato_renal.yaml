@@ -1,0 +1,152 @@
+project:
+  name: SafetyAtlas
+  pilot: cardio_hepato_renal
+  as_of_date: "2026-06-12"
+
+sources:
+  - name: fda_srlc
+    source_url: https://www.fda.gov/drugs/drug-safety-and-availability/drug-safety-related-labeling-changes-srlc
+    snapshot_date: "2026-06-12"
+    license_note: Public FDA safety-related labeling changes page; verify downstream redistribution terms.
+    allowed_use: public_research
+  - name: openfda_label
+    source_url: https://open.fda.gov/apis/drug/label/
+    snapshot_date: "2026-06-12"
+    license_note: Public openFDA drug label API and downloads; verify API terms before redistribution.
+    allowed_use: public_research
+  - name: openfda_drug_event
+    source_url: https://open.fda.gov/apis/drug/event/
+    snapshot_date: "2026-06-12"
+    license_note: Public openFDA drug adverse event API over FAERS-derived records; verify API terms before redistribution.
+    allowed_use: weak_signal_research
+  - name: drugs_at_fda
+    source_url: https://www.accessdata.fda.gov/scripts/cder/daf/
+    snapshot_date: "2026-06-12"
+    license_note: Public Drugs@FDA database; verify document-specific redistribution terms.
+    allowed_use: public_research
+  - name: chembl
+    source_url: https://www.ebi.ac.uk/chembl/
+    snapshot_date: "2026-06-12"
+    license_note: Public ChEMBL resource; pin release during ingestion.
+    allowed_use: public_research
+  - name: open_targets
+    source_url: https://platform.opentargets.org/
+    snapshot_date: "2026-06-12"
+    license_note: Public Open Targets Platform; pin release during ingestion.
+    allowed_use: public_research
+  - name: drugcentral
+    source_url: https://drugcentral.org/
+    snapshot_date: "2026-06-12"
+    license_note: Public DrugCentral resource; verify database license before redistribution.
+    allowed_use: public_research
+  - name: dgidb
+    source_url: https://www.dgidb.org/
+    snapshot_date: "2026-06-12"
+    license_note: Public DGIdb resource; pin release during ingestion.
+    allowed_use: public_research
+  - name: bindingdb
+    source_url: https://www.bindingdb.org/
+    snapshot_date: "2026-06-12"
+    license_note: Public BindingDB resource; verify license for redistributed derived tables.
+    allowed_use: public_research
+  - name: tabula_sapiens
+    source_url: https://tabula-sapiens-portal.ds.czbiohub.org/
+    license_note: Public atlas metadata; verify data license and version before redistribution.
+    allowed_use: feature_engineering
+    time_invariant_biology: true
+  - name: human_protein_atlas_single_cell_type
+    source_url: https://www.proteinatlas.org/download/tsv/rna_single_cell_type.tsv.zip
+    snapshot_date: "2026-06-12"
+    license_note: Public Human Protein Atlas downloadable single-cell type RNA table; verify HPA license and citation requirements before redistribution.
+    allowed_use: feature_engineering
+    time_invariant_biology: true
+  - name: human_protein_atlas_consensus_tissue
+    source_url: https://www.proteinatlas.org/download/tsv/rna_tissue_consensus.tsv.zip
+    snapshot_date: "2026-06-12"
+    license_note: Public Human Protein Atlas consensus tissue RNA table based on HPA and GTEx; verify HPA license and citation requirements before redistribution.
+    allowed_use: feature_engineering
+    time_invariant_biology: true
+  - name: gwas_catalog
+    source_url: https://www.ebi.ac.uk/gwas/api/search/downloads/associations/v1.0.2?split=false
+    local_path: data/raw/pilot/gwas_catalog_associations_v1_0_2_r2026-06-01/gwas_catalog_v1.0.2-associations_e115_r2026-06-01_full.zip
+    snapshot_date: "2026-06-01"
+    license_note: Public NHGRI-EBI GWAS Catalog associations download; verify Catalog license and citation requirements before redistribution.
+    allowed_use: public_research
+
+regulatory_endpoint:
+  source_priority:
+    - fda_srlc
+    - openfda_label
+    - drugs_at_fda
+  label_change_start: "2016-01-01"
+  label_change_end: "2026-06-12"
+  label_sections:
+    - boxed_warning
+    - contraindications
+    - warnings_and_precautions
+    - adverse_reactions
+    - drug_interactions
+    - use_in_specific_populations
+
+safety_domains:
+  cardiac:
+    example_concepts:
+      - arrhythmia
+      - qt_prolongation
+      - heart_failure
+      - ischemic_event
+    example_cell_types:
+      - cardiomyocyte
+      - vascular_endothelial_cell
+      - vascular_smooth_muscle_cell
+      - cardiac_conduction_cell
+  hepatic:
+    example_concepts:
+      - drug_induced_liver_injury
+      - hepatic_failure
+      - cholestasis
+      - transaminase_elevation
+    example_cell_types:
+      - hepatocyte
+      - cholangiocyte
+      - kupffer_cell
+      - hepatic_stellate_cell
+  renal:
+    example_concepts:
+      - acute_kidney_injury
+      - nephrotoxicity
+      - proteinuria
+      - renal_failure
+    example_cell_types:
+      - proximal_tubule_cell
+      - podocyte
+      - collecting_duct_cell
+      - glomerular_endothelial_cell
+
+temporal_splits:
+  train:
+    evidence_end_year: 2021
+    outcome_start_year: 2017
+    outcome_end_year: 2021
+  validation:
+    evidence_end_year: 2023
+    outcome_start_year: 2022
+    outcome_end_year: 2023
+  test:
+    evidence_end_year: 2026
+    outcome_start_year: 2024
+    outcome_end_year: 2026
+
+prediction:
+  unit: active_ingredient__safety_domain__label_section__index_year
+  horizons_years: [1, 2, 3]
+  negative_control_policy: no_new_domain_specific_label_change_with_observable_label_history
+
+metrics:
+  - time_dependent_auroc
+  - average_precision
+  - precision_at_k
+  - number_needed_to_review
+  - calibration_slope
+  - decision_curve_analysis
+  - median_lead_time_years
